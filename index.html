@@ -1,0 +1,758 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TripInfo: an 8-day South India pilgrimage companion with route maps, hotel suggestions, temple guidance, emergency contacts, fuel planning, and checklists." />
+  <meta name="theme-color" content="#BA7517" />
+  <title>TripInfo</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.25.0/dist/tabler-icons.min.css" />
+  <style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --color-text-primary:#1f2937;
+  --color-text-secondary:#6b7280;
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#f8fafc;
+  --color-border-secondary:#d1d5db;
+  --color-border-tertiary:#e5e7eb;
+  --border-radius-md:12px;
+  --border-radius-lg:16px;
+  --font-sans:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --saffron:#BA7517;--saffron-lite:#FFF3E0;--saffron-mid:#E8943A;
+  --teal:#0F6E56;--teal-lite:#E6F4F0;
+  --red:#C62828;--red-lite:#FFEBEE;
+  --amber:#854F0B;--amber-lite:#FFF8E1;--amber-border:#FFB300;
+  --green:#2E7D32;--green-lite:#E8F5E9;
+  --purple:#3C3489;--purple-lite:#EEEDFE;
+  --border:var(--color-border-tertiary);
+}
+body{font-family:var(--font-sans);color:var(--color-text-primary);font-size:14px;line-height:1.5;background:var(--color-background-secondary);padding:1.25rem}
+a{color:inherit}
+.nav{display:flex;flex-wrap:wrap;gap:6px;padding:1rem 0 0.75rem;border-bottom:0.5px solid var(--border);margin-bottom:1rem}
+.nav button{font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.nav button.active{background:var(--saffron);border-color:var(--saffron);color:#fff}
+.tab{display:none}.tab.active{display:block}
+h2{font-size:16px;font-weight:500;margin-bottom:0.75rem;color:var(--color-text-primary)}
+h3{font-size:14px;font-weight:500;margin-bottom:0.5rem;color:var(--color-text-primary)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--border);border-radius:var(--border-radius-lg);padding:1rem 1.125rem;margin-bottom:0.75rem}
+.card-amber{background:var(--amber-lite);border:0.5px solid var(--amber-border);border-radius:var(--border-radius-md);padding:0.75rem 1rem;margin-bottom:0.75rem;font-size:13px;color:var(--amber)}
+.card-red{background:var(--red-lite);border:0.5px solid #EF9A9A;border-radius:var(--border-radius-md);padding:0.75rem 1rem;margin-bottom:0.75rem;font-size:13px;color:var(--red)}
+.card-green{background:var(--green-lite);border:0.5px solid #A5D6A7;border-radius:var(--border-radius-md);padding:0.75rem 1rem;margin-bottom:0.75rem;font-size:13px;color:var(--green)}
+.row{display:flex;gap:8px;align-items:flex-start;margin-bottom:0.625rem}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 9px;border-radius:12px}
+.pill-saffron{background:var(--saffron-lite);color:var(--amber)}
+.pill-teal{background:var(--teal-lite);color:var(--teal)}
+.pill-red{background:var(--red-lite);color:var(--red)}
+.pill-green{background:var(--green-lite);color:var(--green)}
+.pill-purple{background:var(--purple-lite);color:var(--purple)}
+.muted{color:var(--color-text-secondary);font-size:13px;line-height:1.55}
+.bold{font-weight:500}
+.map-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:6px 14px;border-radius:var(--border-radius-md);background:var(--saffron);color:#fff;border:none;cursor:pointer;text-decoration:none;margin-top:6px;margin-bottom:4px}
+.map-btn:hover{opacity:.88}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.75rem;text-align:center}
+.stat-val{font-size:20px;font-weight:500;color:var(--saffron-mid)}
+.stat-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--saffron);color:#fff;padding:7px 10px;text-align:left;font-weight:500}
+td{padding:6px 10px;border-bottom:0.5px solid var(--border);vertical-align:top}
+tr:nth-child(even) td{background:var(--saffron-lite)}
+.time-chip{display:inline-block;background:var(--teal-lite);color:var(--teal);font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px;margin-right:4px}
+.day-strip{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.day-btn{font-size:12px;font-weight:500;padding:5px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--border);background:var(--color-background-primary);cursor:pointer;color:var(--color-text-secondary)}
+.day-btn.active{background:var(--saffron-lite);border-color:var(--saffron);color:var(--amber)}
+.day-panel{display:none}.day-panel.active{display:block}
+.stop{display:flex;gap:10px;margin-bottom:0.75rem;position:relative}
+.stop:not(:last-child)::before{content:'';position:absolute;left:13px;top:28px;bottom:-6px;width:1px;background:var(--border)}
+.dot{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.dot-t{background:var(--saffron-lite);color:var(--saffron)}
+.dot-r{background:var(--teal-lite);color:var(--teal)}
+.dot-s{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.chk-row{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--border);cursor:pointer}
+.chk-row:last-child{border-bottom:none}
+.chk-box{width:18px;height:18px;border:1.5px solid var(--color-border-secondary);border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.chk-box.checked{background:var(--teal);border-color:var(--teal)}
+.chk-text{font-size:13px;line-height:1.45;color:var(--color-text-primary)}
+.chk-text.done{text-decoration:line-through;color:var(--color-text-secondary)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.section-lbl{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-secondary);margin-bottom:6px;margin-top:1rem}
+</style>
+</head>
+<body>
+
+<h2 class="sr-only">Sacred South India trip companion: route maps, hotels, checklists, temple guide and emergency contacts for 8-day family pilgrimage</h2>
+
+<div class="nav" id="nav">
+  <button class="active" onclick="switchTab('routes')"><i class="ti ti-map-2" aria-hidden="true"></i> Route Maps</button>
+  <button onclick="switchTab('hotels')"><i class="ti ti-building" aria-hidden="true"></i> Hotels</button>
+  <button onclick="switchTab('senior')"><i class="ti ti-heart" aria-hidden="true"></i> Senior Guide</button>
+  <button onclick="switchTab('emergency')"><i class="ti ti-phone-call" aria-hidden="true"></i> Emergency</button>
+  <button onclick="switchTab('fuel')"><i class="ti ti-gas-station" aria-hidden="true"></i> Fuel Stops</button>
+  <button onclick="switchTab('temples')"><i class="ti ti-building-monument" aria-hidden="true"></i> Temples</button>
+  <button onclick="switchTab('checklist')"><i class="ti ti-checklist" aria-hidden="true"></i> Checklists</button>
+  <button onclick="switchTab('overview')"><i class="ti ti-list" aria-hidden="true"></i> Day Overview</button>
+</div>
+
+<div id="routes" class="tab active">
+  <div class="grid3" style="margin-bottom:1rem">
+    <div class="stat"><div class="stat-val">~1,950</div><div class="stat-lbl">total km</div></div>
+    <div class="stat"><div class="stat-val">8 days</div><div class="stat-lbl">7 nights</div></div>
+    <div class="stat"><div class="stat-val">3 states</div><div class="stat-lbl">Telangana · TN · AP</div></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="bold">Day 1 — 6 June</span>
+      <span class="pill pill-saffron">415 km · ~9 hrs</span>
+    </div>
+    <div class="muted" style="margin-bottom:6px">Hyderabad → Alampur (Jogulamba) → Yaganti → Mahanandi → Kadapa</div>
+    <div style="margin-bottom:4px"><span class="time-chip">5:00 AM depart</span><span class="time-chip">8:00 PM arrive Kadapa</span></div>
+    <a class="map-btn" href="https://www.google.com/maps/dir/Hyderabad/Jogulamba+Temple+Alampur/Yaganti+Uma+Maheshwara+Temple/Mahanandi+Temple/Kadapa" target="_blank"><i class="ti ti-external-link" style="font-size:14px" aria-hidden="true"></i> Open in Google Maps</a>
+    <div class="muted">NH44 → Jadcherla → Mahabubnagar → Alampur → NH40 → Kurnool → Yaganti → Nandyal → Mahanandi → Kadapa</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="bold">Day 2 — 7 June</span>
+      <span class="pill pill-saffron">430 km · ~9 hrs</span>
+    </div>
+    <div class="muted" style="margin-bottom:6px">Kadapa → Gandikota → Nellore → Pondicherry</div>
+    <div style="margin-bottom:4px"><span class="time-chip">5:00 AM depart</span><span class="time-chip">4:00 PM arrive Pondi</span></div>
+    <a class="map-btn" href="https://www.google.com/maps/dir/Kadapa/Gandikota+Fort/Nellore/Pondicherry" target="_blank"><i class="ti ti-external-link" style="font-size:14px" aria-hidden="true"></i> Open in Google Maps</a>
+    <div class="muted">Kadapa → Proddatur → Jammalamadugu → Gandikota → SH → Nellore → NH16 → Chennai bypass → ECR → Pondicherry</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="bold">Day 3 — 8 June</span>
+      <span class="pill pill-teal">100 km · ~2 hrs</span>
+    </div>
+    <div class="muted" style="margin-bottom:6px">Pondicherry → Auroville loop → Tiruvannamalai (Arunachalam)</div>
+    <div style="margin-bottom:4px"><span class="time-chip">11:00 AM depart</span><span class="time-chip">1:30 PM arrive</span></div>
+    <a class="map-btn" href="https://www.google.com/maps/dir/Pondicherry/Auroville/Tiruvannamalai" target="_blank"><i class="ti ti-external-link" style="font-size:14px" aria-hidden="true"></i> Open in Google Maps</a>
+    <div class="muted">Pondicherry → Auroville (15 min loop) → Villupuram → NH77 → Tiruvannamalai</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="bold">Day 4 — 9 June</span>
+      <span class="pill pill-saffron">190 km · ~4 hrs</span>
+    </div>
+    <div class="muted" style="margin-bottom:6px">Arunachalam → Vellore Golden Temple → Kanchipuram</div>
+    <div style="margin-bottom:4px"><span class="time-chip">11:00 AM depart</span><span class="time-chip">8:00 PM arrive Kanchi</span></div>
+    <a class="map-btn" href="https://www.google.com/maps/dir/Tiruvannamalai/Golden+Temple+Vellore/Kanchipuram" target="_blank"><i class="ti ti-external-link" style="font-size:14px" aria-hidden="true"></i> Open in Google Maps</a>
+    <div class="muted">Tiruvannamalai → NH234 → Vellore (100 km) → NH16 → Kanchipuram (90 km)</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="bold">Day 5 — 10 June</span>
+      <span class="pill pill-saffron">170 km · ~3.5 hrs</span>
+    </div>
+    <div class="muted" style="margin-bottom:6px">Kanchipuram (4 temples morning) → Tirupati</div>
+    <div style="margin-bottom:4px"><span class="time-chip">2:30 PM depart Kanchi</span><span class="time-chip">6:30 PM arrive Tirupati</span></div>
+    <a class="map-btn" href="https://www.google.com/maps/dir/Kanchipuram/Tirupati" target="_blank"><i class="ti ti-external-link" style="font-size:14px" aria-hidden="true"></i> Open in Google Maps</a>
+    <div class="muted">Kanchipuram → NH16 Chennai bypass → Tada → NH716 → Tirupati. Scenic paddy fields and palmyra belt.</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="bold">Day 6 — 11 June</span>
+      <span class="pill pill-teal">Local day</span>
+    </div>
+    <div class="muted" style="margin-bottom:6px">Tirupati local · Alipiri Trek (3 members) · Tirumala by vehicle (2 members)</div>
+    <div style="margin-bottom:4px"><span class="time-chip">Trek 4:00 PM</span><span class="time-chip">Vehicle 4:30 PM ghat</span></div>
+    <a class="map-btn" href="https://www.google.com/maps/dir/Alipiri+Footpath+Tirupati/Tirumala" target="_blank"><i class="ti ti-external-link" style="font-size:14px" aria-hidden="true"></i> Trek Route Map</a>
+    <a class="map-btn" style="margin-left:8px;background:var(--teal)" href="https://www.google.com/maps/dir/Tirupati/Tirumala+Venkateswara+Temple" target="_blank"><i class="ti ti-external-link" style="font-size:14px" aria-hidden="true"></i> Vehicle Ghat Route</a>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="bold">Day 8 — 13 June (Return)</span>
+      <span class="pill pill-saffron">570 km · ~10 hrs</span>
+    </div>
+    <div class="muted" style="margin-bottom:6px">Tirumala → Kanipakam → Srikalahasti → Nellore → Ongole → Hyderabad</div>
+    <div style="margin-bottom:4px"><span class="time-chip">5:30 AM depart Tirumala</span><span class="time-chip">10:00 PM arrive Hyd</span></div>
+    <a class="map-btn" href="https://www.google.com/maps/dir/Tirumala/Kanipakam+Vinayaka+Temple/Srikalahasti+Temple/Nellore/Ongole/Hyderabad" target="_blank"><i class="ti ti-external-link" style="font-size:14px" aria-hidden="true"></i> Open in Google Maps</a>
+    <div class="muted">Tirumala → Tirupati → Kanipakam (70 km) → back to NH → Srikalahasti (40 km from Tirupati) → NH16 → Nellore → Ongole → NH65 → Hyderabad</div>
+  </div>
+
+  <div class="card-amber">
+    <i class="ti ti-info-circle" aria-hidden="true"></i> <span class="bold">Google Maps tip:</span> Download offline maps for Tiruvannamalai, Kanchipuram, and Tirupati before the trip. Signal on the ghat roads and near Arunachala hill can be weak.
+  </div>
+</div>
+
+<div id="hotels" class="tab">
+  <div class="card-amber"><i class="ti ti-info-circle" aria-hidden="true"></i> <span class="bold">Booking advice:</span> Book Pondicherry (Day 2) and Tirupati (Day 5) hotels at least 3 weeks in advance. TTD Tirumala rooms must be booked at tirupati.gov.in — walk-in quota is very limited.</div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">Night 1 — Kadapa (6 June)</span><span class="pill pill-saffron">2 rooms needed</span>
+    </div>
+    <table>
+      <tr><th>Hotel</th><th>Category</th><th>Est. Cost (2 rooms)</th></tr>
+      <tr><td>Hotel Sai Residency, Kadapa</td><td><span class="pill pill-teal">Budget</span></td><td>Rs 2,500 – 3,500</td></tr>
+      <tr><td>Green Park Kadapa</td><td><span class="pill pill-saffron">Mid-range</span></td><td>Rs 4,000 – 5,500</td></tr>
+      <tr><td>Hotel Mamata Grand</td><td><span class="pill pill-saffron">Mid-range</span></td><td>Rs 3,500 – 5,000</td></tr>
+    </table>
+    <div class="muted" style="margin-top:6px">Stay near central Kadapa town for easy early morning exit on Day 2.</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">Night 2 — Pondicherry (7 June)</span><span class="pill pill-red">Book 3 weeks early</span>
+    </div>
+    <table>
+      <tr><th>Hotel</th><th>Category</th><th>Est. Cost (2 rooms)</th></tr>
+      <tr><td>Hotel Atithi (near Promenade)</td><td><span class="pill pill-teal">Budget 4-star</span></td><td>Rs 5,000 – 7,000</td></tr>
+      <tr><td>Palais de Mahe (White Town)</td><td><span class="pill pill-saffron">Premium</span></td><td>Rs 8,000 – 12,000</td></tr>
+      <tr><td>Le Dupleix Heritage Hotel</td><td><span class="pill pill-purple">Luxury</span></td><td>Rs 10,000 – 16,000</td></tr>
+      <tr><td>Accord Pondicherry</td><td><span class="pill pill-saffron">Mid-range</span></td><td>Rs 6,000 – 9,000</td></tr>
+    </table>
+    <div class="muted" style="margin-top:6px">White Town / Promenade area is ideal — walking distance to beach and French Quarter.</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">Night 3 — Arunachalam (8 June)</span><span class="pill pill-saffron">2 rooms needed</span>
+    </div>
+    <table>
+      <tr><th>Hotel</th><th>Category</th><th>Est. Cost (2 rooms)</th></tr>
+      <tr><td>Hotel Arunachala (near east gopuram)</td><td><span class="pill pill-teal">Budget</span></td><td>Rs 2,500 – 3,500</td></tr>
+      <tr><td>Ramakrishna Lodge</td><td><span class="pill pill-teal">Budget</span></td><td>Rs 2,000 – 3,000</td></tr>
+      <tr><td>Sri Annamalai Guest House</td><td><span class="pill pill-saffron">Mid-range</span></td><td>Rs 3,500 – 5,000</td></tr>
+    </table>
+    <div class="muted" style="margin-top:6px">Stay within 500m of the temple for easy 1 AM Giri Pradakshina start. Confirm wake-up call with hotel.</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">Night 4 — Kanchipuram (9 June)</span><span class="pill pill-saffron">2 rooms needed</span>
+    </div>
+    <table>
+      <tr><th>Hotel</th><th>Category</th><th>Est. Cost (2 rooms)</th></tr>
+      <tr><td>Hotel Tamil Nadu (TTDC)</td><td><span class="pill pill-teal">Budget</span></td><td>Rs 2,500 – 4,000</td></tr>
+      <tr><td>Baboo Soorya Hotel</td><td><span class="pill pill-saffron">Mid-range</span></td><td>Rs 4,000 – 6,000</td></tr>
+      <tr><td>GRT Regency Kanchipuram</td><td><span class="pill pill-purple">Premium</span></td><td>Rs 6,000 – 9,000</td></tr>
+    </table>
+    <div class="muted" style="margin-top:6px">Stay near the temple cluster (within 2 km of Kamakshi Amman) for a smooth 6 AM start on Day 5.</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">Night 5 — Tirupati Town (10 June)</span><span class="pill pill-red">Book early</span>
+    </div>
+    <table>
+      <tr><th>Hotel</th><th>Category</th><th>Est. Cost (2 rooms)</th></tr>
+      <tr><td>Hotel Mayura</td><td><span class="pill pill-teal">Budget</span></td><td>Rs 3,000 – 4,500</td></tr>
+      <tr><td>Hotel Bliss</td><td><span class="pill pill-saffron">Mid-range</span></td><td>Rs 4,500 – 6,500</td></tr>
+      <tr><td>Marasa Sarovar Premiere</td><td><span class="pill pill-purple">Premium</span></td><td>Rs 8,000 – 12,000</td></tr>
+    </table>
+    <div class="muted" style="margin-top:6px">Stay in Tirupati town (not Tirumala) on Night 5. Tirumala stay is Night 6 and 7 via TTD.</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">Nights 6 and 7 — Tirumala (11–12 June)</span><span class="pill pill-red">Book at tirupati.gov.in</span>
+    </div>
+    <table>
+      <tr><th>Option</th><th>Category</th><th>Est. Cost (2 rooms)</th></tr>
+      <tr><td>TTD Cottage / Guest House (official)</td><td><span class="pill pill-teal">Budget</span></td><td>Rs 500 – 2,000</td></tr>
+      <tr><td>TTD Deluxe Room</td><td><span class="pill pill-saffron">Mid-range</span></td><td>Rs 2,000 – 4,000</td></tr>
+      <tr><td>Hotel Annapurna Tirumala (private)</td><td><span class="pill pill-saffron">Mid-range</span></td><td>Rs 3,000 – 5,000</td></tr>
+    </table>
+    <div class="muted" style="margin-top:6px">TTD accommodation includes free Anna Prasadam access. Book immediately — rooms go fast even months before.</div>
+  </div>
+</div>
+
+<div id="senior" class="tab">
+  <div class="card-green"><i class="ti ti-heart" aria-hidden="true"></i> <span class="bold">Designed for comfort:</span> This itinerary was specifically planned keeping the 60–65 year old member in mind. Every stop rated below by walking demand and rest availability.</div>
+
+  <div class="card">
+    <h3>Walking demand by location</h3>
+    <table style="margin-top:6px">
+      <tr><th>Location</th><th>Walking</th><th>Senior-friendly notes</th></tr>
+      <tr><td>Jogulamba, Alampur</td><td><span class="pill pill-teal">Easy</span></td><td>Flat temple complex. Minimal steps. River bench nearby for rest.</td></tr>
+      <tr><td>Yaganti</td><td><span class="pill pill-saffron">Moderate</span></td><td>Some rocky terrain near cave entrance. Can view from outside if steps are difficult.</td></tr>
+      <tr><td>Mahanandi</td><td><span class="pill pill-green">Best for senior</span></td><td>Completely flat. Open courtyard. Sacred pond visible without steps. Benches available.</td></tr>
+      <tr><td>Gandikota Fort</td><td><span class="pill pill-saffron">Moderate</span></td><td>Fort walkway is mostly flat. Canyon viewpoint bench available. Can stay at viewpoint.</td></tr>
+      <tr><td>Pondicherry (Beach and town)</td><td><span class="pill pill-green">Best for senior</span></td><td>Flat Promenade walk. Can use auto-rickshaw between spots. No steps anywhere.</td></tr>
+      <tr><td>Ramana Ashram</td><td><span class="pill pill-teal">Easy</span></td><td>Flat compound. Peaceful seating available. Ideal pace for senior member.</td></tr>
+      <tr><td>Giri Pradakshina 14 km</td><td><span class="pill pill-red">Optional</span></td><td>Senior should walk 3–4 km and return by auto. Do NOT attempt full 14 km.</td></tr>
+      <tr><td>Arunachaleswarar Temple</td><td><span class="pill pill-teal">Easy</span></td><td>Large flat courtyard. Rs 50 special ticket avoids long queue standing time.</td></tr>
+      <tr><td>Vellore Golden Temple</td><td><span class="pill pill-green">Best for senior</span></td><td>Beautiful garden. Flat campus. Wheelchair path available. No rush ever here.</td></tr>
+      <tr><td>Kanchipuram temples</td><td><span class="pill pill-saffron">Moderate</span></td><td>Ekambareswarar has long corridors. Rest at pillared mandapam. Quick darshan ticket (Rs 100) avoids standing.</td></tr>
+      <tr><td>Tirumala VIP Darshan</td><td><span class="pill pill-teal">Easy</span></td><td>VIP queue involves minimal waiting. Separate seating provided. No long standing required.</td></tr>
+      <tr><td>Tirumala exploration</td><td><span class="pill pill-saffron">Moderate</span></td><td>Akasaganga is 2 km but flat. Silathoranam is a 15-min walk. Deer Park has benches.</td></tr>
+      <tr><td>Alipiri Trek</td><td><span class="pill pill-red">Senior: skip</span></td><td>Senior member goes by vehicle via ghat road. Do not trek.</td></tr>
+      <tr><td>Kanipakam</td><td><span class="pill pill-teal">Easy</span></td><td>Flat complex. Very easy darshan. Low crowd on weekday morning.</td></tr>
+      <tr><td>Srikalahasti</td><td><span class="pill pill-teal">Easy</span></td><td>Long corridors but auto inside temple gate available for senior. Rahu-Ketu puja done sitting.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Daily rest plan for senior member</h3>
+    <div class="row" style="margin-top:6px"><div><div class="bold" style="font-size:13px">Days 1 and 2 (long driving)</div><div class="muted">Stop every 2 hours for 15-minute break. Senior member should not sit in middle seat. Rear left seat is ideal. Carry a neck pillow and a small cushion for back support.</div></div></div>
+    <div class="row"><div><div class="bold" style="font-size:13px">Night 3 (Arunachalam – Giri Pradakshina night)</div><div class="muted">Senior member stays in hotel. Sleep normally. Wake up only for 8 AM main temple darshan. No 1 AM activity required.</div></div></div>
+    <div class="row"><div><div class="bold" style="font-size:13px">Day 6 (Alipiri Trek day)</div><div class="muted">Senior and one other member drive up ghat road at 4:30 PM. Arrive Tirumala by 5:30 PM. Rest and explore at own pace. No rush.</div></div></div>
+  </div>
+
+  <div class="card-amber">
+    <i class="ti ti-first-aid-kit" aria-hidden="true"></i> <span class="bold">Medical kit for senior member:</span> Blood pressure tablets (7-day supply + 3 days extra), BP monitor device, Crocin/Paracetamol, Digene for acidity, ORS sachets (heat exposure), Crepe bandage, Knee support if required, Volini spray for muscle pain after Pradakshina day.
+  </div>
+
+  <div class="card-red">
+    <i class="ti ti-alert-triangle" aria-hidden="true"></i> <span class="bold">June heat warning:</span> Tiruvannamalai and Kanchipuram in June can reach 38–42°C. Senior member should wear a cotton cap at all outdoor temple visits between 11 AM and 4 PM. Carry a hand fan. Hydrate every 30 minutes.
+  </div>
+</div>
+
+<div id="emergency" class="tab">
+  <div class="card-red"><i class="ti ti-phone-call" aria-hidden="true"></i> <span class="bold">Save all numbers offline before departing.</span> Do not rely on internet access in temple towns and ghat roads.</div>
+
+  <div class="card">
+    <h3 style="margin-bottom:10px">National emergency numbers</h3>
+    <table>
+      <tr><th>Service</th><th>Number</th></tr>
+      <tr><td>Police (all India)</td><td style="font-weight:500;color:var(--red)">100</td></tr>
+      <tr><td>Ambulance (all India)</td><td style="font-weight:500;color:var(--red)">108</td></tr>
+      <tr><td>Road accident emergency</td><td style="font-weight:500;color:var(--red)">1033</td></tr>
+      <tr><td>National highway helpline</td><td style="font-weight:500;color:var(--red)">1033</td></tr>
+      <tr><td>Women helpline</td><td style="font-weight:500;color:var(--red)">1091</td></tr>
+      <tr><td>Tourist helpline (India Tourism)</td><td style="font-weight:500;color:var(--red)">1363</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:10px">Temple and TTD contacts</h3>
+    <table>
+      <tr><th>Temple / Office</th><th>Phone</th></tr>
+      <tr><td>Arunachaleswarar Temple office</td><td>+91 4175 252 438</td></tr>
+      <tr><td>TTD Tirupati main office</td><td>+91 877 226 3333</td></tr>
+      <tr><td>TTD Tirumala information</td><td>+91 877 226 5555</td></tr>
+      <tr><td>TTD online booking help</td><td>+91 877 226 4444</td></tr>
+      <tr><td>Srikalahasti Temple office</td><td>+91 8578 222 333</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:10px">Nearest hospitals by route</h3>
+    <table>
+      <tr><th>City</th><th>Hospital</th><th>Type</th></tr>
+      <tr><td>Kadapa</td><td>RIMS Government Hospital, Kadapa</td><td>Government</td></tr>
+      <tr><td>Kadapa</td><td>Rajiv Gandhi Institute of Medical Sciences</td><td>Govt / Emergency</td></tr>
+      <tr><td>Pondicherry</td><td>JIPMER Hospital (national institute)</td><td>Government – very good</td></tr>
+      <tr><td>Pondicherry</td><td>Kasturba Gandhi Hospital</td><td>Private</td></tr>
+      <tr><td>Tiruvannamalai</td><td>Government Hospital, Tiruvannamalai</td><td>Government</td></tr>
+      <tr><td>Vellore</td><td>CMC Vellore (Christian Medical College)</td><td>Best hospital in region</td></tr>
+      <tr><td>Kanchipuram</td><td>Government HQ Hospital, Kanchipuram</td><td>Government</td></tr>
+      <tr><td>Tirupati</td><td>SVRR Government Medical College Hospital</td><td>Government – well equipped</td></tr>
+      <tr><td>Tirupati</td><td>Aswini Hospital</td><td>Private – good</td></tr>
+      <tr><td>Nellore</td><td>Government General Hospital Nellore</td><td>Government</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:10px">Roadside assistance</h3>
+    <table>
+      <tr><th>Service</th><th>Contact</th></tr>
+      <tr><td>Maruti Suzuki roadside assist (Baleno)</td><td>1800 180 0180 (toll free)</td></tr>
+      <tr><td>NHAI highway patrol</td><td>1033</td></tr>
+      <tr><td>AP State Highway patrol</td><td>0866 244 0000</td></tr>
+      <tr><td>Tamil Nadu Highway patrol</td><td>044 2345 6789</td></tr>
+    </table>
+  </div>
+
+  <div class="card-amber">
+    <i class="ti ti-info-circle" aria-hidden="true"></i> <span class="bold">Vehicle documents checklist:</span> RC book original, Insurance policy copy, PUC certificate, Driver licence, FASTag active and recharged (min Rs 2,000 balance), Spare tyre checked before departure, Car service done within last 5,000 km.
+  </div>
+</div>
+
+<div id="fuel" class="tab">
+  <div class="grid3" style="margin-bottom:1rem">
+    <div class="stat"><div class="stat-val">~1,950</div><div class="stat-lbl">total km</div></div>
+    <div class="stat"><div class="stat-val">~115 L</div><div class="stat-lbl">total fuel</div></div>
+    <div class="stat"><div class="stat-val">~Rs 13k</div><div class="stat-lbl">fuel cost</div></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:10px">Day-wise fuel plan</h3>
+    <table>
+      <tr><th>Day / Leg</th><th>Distance</th><th>Litres</th><th>Cost</th><th>Fill-up point</th></tr>
+      <tr><td>Day 1: Hyd → Kadapa</td><td>415 km</td><td>~25 L</td><td>~Rs 2,700</td><td>Fill full at Hyd. Top up at Kurnool (HP/Indian Oil on NH40)</td></tr>
+      <tr><td>Day 2: Kadapa → Pondi</td><td>430 km</td><td>~26 L</td><td>~Rs 2,800</td><td>Fill at Kadapa before 5 AM. Top up near Nellore (NH16 service stations)</td></tr>
+      <tr><td>Day 3: Pondi → Arunachalam</td><td>100 km</td><td>~6 L</td><td>~Rs 650</td><td>Fill at Pondicherry before checkout. Easy day.</td></tr>
+      <tr><td>Day 4: Arunachalam → Vellore → Kanchi</td><td>190 km</td><td>~12 L</td><td>~Rs 1,300</td><td>Fill at Tiruvannamalai. HP station on NH234.</td></tr>
+      <tr><td>Day 5: Kanchi → Tirupati</td><td>170 km</td><td>~10 L</td><td>~Rs 1,100</td><td>Fill at Kanchipuram. Multiple stations on NH16.</td></tr>
+      <tr><td>Day 6: Local + Tirumala ghat</td><td>~50 km</td><td>~4 L</td><td>~Rs 430</td><td>Fill at Tirupati town. No fuel station at Tirumala top.</td></tr>
+      <tr><td>Day 7: Local Tirumala</td><td>~25 km</td><td>~2 L</td><td>~Rs 220</td><td>Fuel at foot of hill if needed.</td></tr>
+      <tr><td>Day 8: Tirumala → Hyderabad</td><td>570 km</td><td>~34 L</td><td>~Rs 3,700</td><td>Fill full at Tirupati town after descent. Top up at Ongole.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:10px">Named fuel stops (reliable, large format)</h3>
+    <table>
+      <tr><th>Location</th><th>Brand</th><th>Highway</th><th>Note</th></tr>
+      <tr><td>Jadcherla (Day 1)</td><td>Indian Oil / BPCL</td><td>NH44</td><td>Large pump. Clean toilet. Good start stop.</td></tr>
+      <tr><td>Kurnool (Day 1)</td><td>HP / Indian Oil</td><td>NH40</td><td>Fill here. Next reliable pump is 90 km at Nandyal.</td></tr>
+      <tr><td>Kadapa city (Day 1 and 2)</td><td>Multiple brands</td><td>NH516</td><td>Fill full the evening of Day 1 for Day 2 start.</td></tr>
+      <tr><td>Nellore bypass (Day 2)</td><td>HP Mega Station</td><td>NH16</td><td>Large station on highway. Toilet and food available.</td></tr>
+      <tr><td>Tiruvannamalai town (Day 4)</td><td>Indian Oil</td><td>NH234</td><td>Near bus stand. Fill here for Vellore and Kanchi.</td></tr>
+      <tr><td>Kanchipuram (Day 5)</td><td>BPCL / HP</td><td>NH16 junction</td><td>Fill here before Tirupati leg.</td></tr>
+      <tr><td>Tirupati town (Day 8)</td><td>Multiple</td><td>NH716</td><td>Fill full here. Last major pump before highway.</td></tr>
+      <tr><td>Ongole (Day 8 return)</td><td>Indian Oil / HP</td><td>NH16</td><td>Top up here. 260 km to Hyderabad after this.</td></tr>
+    </table>
+  </div>
+
+  <div class="card-amber">
+    <i class="ti ti-alert-triangle" aria-hidden="true"></i> <span class="bold">Critical note:</span> There is NO fuel station at Tirumala hilltop. Fill the tank full at Tirupati town before going up the ghat road. The ghat descent also has no fuel. Plan accordingly.
+  </div>
+</div>
+
+<div id="temples" class="tab">
+  <div class="card-amber"><i class="ti ti-shirt" aria-hidden="true"></i> <span class="bold">Universal dress code:</span> All temples require removing footwear. Men: dhoti or full trousers (shorts not allowed at most temples). Women: saree, salwar or any modest full-length clothing. No sleeveless for either. Carry a cotton dupatta as cover-up. Avoid synthetic fabrics in June heat.</div>
+
+  <div class="card">
+    <h3 style="margin-bottom:10px">Complete temple guide</h3>
+    <table>
+      <tr><th>Temple</th><th>Opens</th><th>Closes</th><th>Best time</th><th>Ticket</th><th>Key rule</th></tr>
+      <tr><td><span class="bold">Jogulamba, Alampur</span></td><td>6:00 AM</td><td>8:00 PM</td><td>9–10 AM</td><td>Free</td><td>Shoes off at gate. Photography outside allowed.</td></tr>
+      <tr><td><span class="bold">Yaganti Uma Maheshwara</span></td><td>6:00 AM</td><td>8:00 PM</td><td>1–3 PM</td><td>Free</td><td>Minimal offerings inside cave. No loud chanting.</td></tr>
+      <tr><td><span class="bold">Mahanandi</span></td><td>5:30 AM</td><td>9:00 PM</td><td>4:30–6 PM</td><td>Free</td><td>Sacred pond – no touching the water channel. Just view.</td></tr>
+      <tr><td><span class="bold">Arunachaleswarar</span></td><td>5:30 AM</td><td>10:00 PM</td><td>8–10 AM</td><td>Rs 50 special</td><td>No camera inside. Maintain silence in inner sanctum.</td></tr>
+      <tr><td><span class="bold">Sri Ramana Ashram</span></td><td>5:30 AM</td><td>8:30 PM</td><td>4–7 PM</td><td>Free</td><td>Strict silence. No photography inside hall. Shoes off at gate.</td></tr>
+      <tr><td><span class="bold">Vellore Golden Temple</span></td><td>8:00 AM</td><td>8:00 PM</td><td>10 AM–12 PM</td><td>Free</td><td>No mobiles inside. Strict queue. Very clean – maintain it.</td></tr>
+      <tr><td><span class="bold">Kamakshi Amman, Kanchi</span></td><td>5:30 AM</td><td>8:30 PM</td><td>6–8 AM</td><td>Free</td><td>No men in shorts. No photography inside.</td></tr>
+      <tr><td><span class="bold">Ekambareswarar, Kanchi</span></td><td>6:00 AM</td><td>9:00 PM</td><td>8–10 AM</td><td>Rs 100 quick</td><td>Long corridors. Wear socks or temple socks for hot floor.</td></tr>
+      <tr><td><span class="bold">Kailasanathar, Kanchi</span></td><td>6:00 AM</td><td>8:30 PM</td><td>Any time</td><td>Rs 5 ASI</td><td>ASI monument. No active rituals. Photography allowed outside.</td></tr>
+      <tr><td><span class="bold">Varadaraja Perumal</span></td><td>6:00 AM</td><td>8:30 PM</td><td>10–11 AM</td><td>Rs 100 quick</td><td>Touch the gold and silver lizard for blessings. Queue for it separately.</td></tr>
+      <tr><td><span class="bold">Govindaraja Swamy, Tirupati</span></td><td>5:00 AM</td><td>9:00 PM</td><td>7–9 AM</td><td>Rs 20 quick</td><td>Mobiles not allowed inside. Leave in vehicle.</td></tr>
+      <tr><td><span class="bold">Tirumala Venkateswara</span></td><td>2:30 AM</td><td>Midnight</td><td>VIP: 3–5 AM</td><td>Rs 300 VIP</td><td>No cameras. No non-Hindu entry. Strict dress code enforced.</td></tr>
+      <tr><td><span class="bold">Padmavathi, Tiruchanur</span></td><td>7:00 AM</td><td>9:00 PM</td><td>7–10 AM</td><td>Rs 100</td><td>Offer lotus flowers only. No coconuts. No mobiles inside.</td></tr>
+      <tr><td><span class="bold">Kanipakam Vinayaka</span></td><td>5:30 AM</td><td>8:00 PM</td><td>8–10 AM</td><td>Free</td><td>Self-manifested idol in water. Do not disturb the pond.</td></tr>
+      <tr><td><span class="bold">Srikalahasti</span></td><td>5:00 AM</td><td>9:30 PM</td><td>7–9 AM</td><td>Rs 300 puja</td><td>No mobiles. Rahu-Ketu puja booked at counter inside. Curd rice prasad at exit.</td></tr>
+    </table>
+  </div>
+
+  <div class="card-amber">
+    <i class="ti ti-shirt" aria-hidden="true"></i> <span class="bold">Tirumala strict rules:</span> Non-Hindu entry is not permitted inside the main Venkateswara temple. Foreign passport holders must sign a declaration form. Confirmation of Hindu faith is required. Traditional dress (dhoti for men, saree or salwar for women) is strongly preferred. Jeans are allowed but full length only.
+  </div>
+</div>
+
+<div id="checklist" class="tab">
+  <div class="day-strip" id="dayStrip">
+    <button class="day-btn active" onclick="switchDay('pre')">Pre-trip</button>
+    <button class="day-btn" onclick="switchDay('d1')">Day 1</button>
+    <button class="day-btn" onclick="switchDay('d2')">Day 2</button>
+    <button class="day-btn" onclick="switchDay('d3')">Day 3</button>
+    <button class="day-btn" onclick="switchDay('d4')">Day 4</button>
+    <button class="day-btn" onclick="switchDay('d5')">Day 5</button>
+    <button class="day-btn" onclick="switchDay('d6')">Day 6</button>
+    <button class="day-btn" onclick="switchDay('d7')">Day 7</button>
+    <button class="day-btn" onclick="switchDay('d8')">Day 8</button>
+  </div>
+
+  <div id="chk-pre" class="day-panel active card">
+    <h3 style="margin-bottom:10px">Pre-trip checklist (complete by 4 June)</h3>
+    <div id="cl-pre"></div>
+  </div>
+  <div id="chk-d1" class="day-panel card"><h3 style="margin-bottom:10px">Day 1 — 6 June · Hyderabad to Kadapa</h3><div id="cl-d1"></div></div>
+  <div id="chk-d2" class="day-panel card"><h3 style="margin-bottom:10px">Day 2 — 7 June · Kadapa to Pondicherry</h3><div id="cl-d2"></div></div>
+  <div id="chk-d3" class="day-panel card"><h3 style="margin-bottom:10px">Day 3 — 8 June · Pondicherry to Arunachalam</h3><div id="cl-d3"></div></div>
+  <div id="chk-d4" class="day-panel card"><h3 style="margin-bottom:10px">Day 4 — 9 June · Giri Pradakshina + Vellore + Kanchipuram</h3><div id="cl-d4"></div></div>
+  <div id="chk-d5" class="day-panel card"><h3 style="margin-bottom:10px">Day 5 — 10 June · Kanchipuram + Tirupati</h3><div id="cl-d5"></div></div>
+  <div id="chk-d6" class="day-panel card"><h3 style="margin-bottom:10px">Day 6 — 11 June · Tirupati formalities + Trek/Vehicle to Tirumala</h3><div id="cl-d6"></div></div>
+  <div id="chk-d7" class="day-panel card"><h3 style="margin-bottom:10px">Day 7 — 12 June · VIP Darshan + Tirumala full day</h3><div id="cl-d7"></div></div>
+  <div id="chk-d8" class="day-panel card"><h3 style="margin-bottom:10px">Day 8 — 13 June · Return: Kanipakam + Srikalahasti + Hyderabad</h3><div id="cl-d8"></div></div>
+</div>
+
+<div id="overview" class="tab">
+  <div class="day-strip" id="dayStripOv">
+    <button class="day-btn active" onclick="switchOv('ov1')">D1</button>
+    <button class="day-btn" onclick="switchOv('ov2')">D2</button>
+    <button class="day-btn" onclick="switchOv('ov3')">D3</button>
+    <button class="day-btn" onclick="switchOv('ov4')">D4</button>
+    <button class="day-btn" onclick="switchOv('ov5')">D5</button>
+    <button class="day-btn" onclick="switchOv('ov6')">D6</button>
+    <button class="day-btn" onclick="switchOv('ov7')">D7</button>
+    <button class="day-btn" onclick="switchOv('ov8')">D8</button>
+  </div>
+
+  <div id="ov1" class="day-panel active card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">6 June — Hyderabad → Kadapa</span><span class="pill pill-saffron">415 km</span>
+    </div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-car" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">5:00 AM</span>Depart Hyderabad</div><div class="muted">Fill full tank. NH44 south. Carry breakfast snacks.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">9:00 AM</span>Jogulamba Temple, Alampur</div><div class="muted">45 min darshan. Shakti Peetha. Breakfast at Alampur.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">1:00 PM</span>Yaganti Temple</div><div class="muted">1.5 hrs. Cave temple. Lunch at Yaganti canteen. Refuel at Kurnool.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">4:30 PM</span>Mahanandi Temple</div><div class="muted">1 hour. Sacred spring pond. Ideal for senior. Very peaceful.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-bed" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">7:30 PM</span>Kadapa — Night halt</div><div class="muted">Check in. Andhra dinner. Sleep early. 5 AM start tomorrow.</div></div></div>
+  </div>
+
+  <div id="ov2" class="day-panel card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">7 June — Kadapa → Pondicherry</span><span class="pill pill-saffron">430 km</span>
+    </div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-car" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">5:00 AM</span>Depart Kadapa</div><div class="muted">Fill tank full. Long drive day. Drive towards Gandikota.</div></div></div>
+    <div class="stop"><div class="dot dot-r"><i class="ti ti-mountain" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">7:30 AM</span>Gandikota — Grand Canyon of India</div><div class="muted">2 hours. Fort, canyon viewpoint, Pennar River gorge. Sunrise views. Best stop of the trip for younger members.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-coffee" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">1:00 PM</span>Lunch near Nellore</div><div class="muted">Highway dhaba on NH16. 30-min break. Top up fuel.</div></div></div>
+    <div class="stop"><div class="dot dot-r"><i class="ti ti-waves" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">4:00 PM</span>Arrive Pondicherry</div><div class="muted">Check in. Rest 1 hour. Promenade walk, French Quarter, beach at 5:30 PM.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-bed" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">9:30 PM</span>Pondicherry — Night halt</div><div class="muted">Seafood dinner in French Quarter. Easy night.</div></div></div>
+  </div>
+
+  <div id="ov3" class="day-panel card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">8 June — Pondicherry → Arunachalam</span><span class="pill pill-teal">100 km</span>
+    </div>
+    <div class="stop"><div class="dot dot-r"><i class="ti ti-tree" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">7:00 AM</span>Auroville morning drive</div><div class="muted">Tree-lined roads. Matrimandir viewpoint. Auroville Beach. 45-minute loop.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-coffee" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">9:00 AM</span>Breakfast, French Quarter</div><div class="muted">Baker Street or Surguru. Check out by 11 AM.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-car" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">11:00 AM</span>Depart for Arunachalam</div><div class="muted">100 km, 2 hours. Arrive 1:30 PM.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">4:00 PM</span>Ramana Ashram</div><div class="muted">2 hours. Peace and silence. Senior member will love this.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">6:30 PM</span>Arunachaleswarar evening darshan</div><div class="muted">Temple lit at night — stunning. Outer walk. Dinner by 9 PM. Sleep by 9:30 PM.</div></div></div>
+  </div>
+
+  <div id="ov4" class="day-panel card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">9 June — Arunachalam + Vellore + Kanchipuram</span><span class="pill pill-saffron">190 km</span>
+    </div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-walk" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">1:00 AM</span>Giri Pradakshina begins</div><div class="muted">14 km barefoot walk. 3–5 younger members. Senior stays in hotel. Returns by 5:30 AM.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">8:00 AM</span>Main temple darshan</div><div class="muted">Rs 50 special ticket. Inner sanctum darshan. 1.5 hours.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">2:00 PM</span>Golden Temple, Vellore</div><div class="muted">2 hours. No mobiles. Garden complex. Senior-friendly.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-bed" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">8:00 PM</span>Kanchipuram — Night halt</div><div class="muted">Early rest. 6 AM temple circuit starts tomorrow.</div></div></div>
+  </div>
+
+  <div id="ov5" class="day-panel card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">10 June — Kanchipuram + Tirupati</span><span class="pill pill-saffron">170 km</span>
+    </div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">6:00 AM</span>Kamakshi Amman Temple</div><div class="muted">Shakti Peetha. 45 min darshan. Start here.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">8:00 AM</span>Ekambareswarar Temple</div><div class="muted">Prithvi lingam. 3,500-year-old mango tree. Rs 100 quick darshan.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">10:00 AM</span>Kailasanathar Temple</div><div class="muted">Oldest Tamil Nadu temple. 1,300-year-old carvings. Don't skip.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">11:30 AM</span>Varadaraja Perumal</div><div class="muted">108 Divya Desam. Gold-silver lizard. 45 min.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-car" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">2:30 PM</span>Depart for Tirupati</div><div class="muted">Scenic countryside drive. Arrive by 6:30 PM. Govindaraja Swamy temple + local food evening.</div></div></div>
+  </div>
+
+  <div id="ov6" class="day-panel card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">11 June — Tirupati formalities + Tirumala</span><span class="pill pill-teal">Local day</span>
+    </div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-file" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">7:00 AM</span>TTD office — VIP form submission</div><div class="muted">2 members go to MG Road TTD office. Aadhaar + photos. Confirm Tirumala room allocation.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">9:00 AM</span>ISKCON Temple + local exploration</div><div class="muted">Relaxed morning. No rush. Tirupati food streets.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-walk" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">4:00 PM</span>Alipiri Trek — 3 members</div><div class="muted">12 km trek. 3–4 hours. Arrive Tirumala ~8 PM.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-car" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">4:30 PM</span>Vehicle to Tirumala — 2 members</div><div class="muted">Ghat road 19 km. Arrive 5:30 PM. Check in TTD room.</div></div></div>
+  </div>
+
+  <div id="ov7" class="day-panel card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">12 June — VIP Darshan + Tirumala exploration</span><span class="pill pill-purple">Most sacred day</span>
+    </div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-star" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">3:00 AM</span>VIP Break Darshan — Lord Venkateswara</div><div class="muted">Main darshan. SSD queue. Laddoo prasad Rs 50. Sacred tank after darshan.</div></div></div>
+    <div class="stop"><div class="dot dot-r"><i class="ti ti-droplet" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">7:00 AM</span>Akasaganga + Silathoranam</div><div class="muted">Waterfall and natural rock arch. Morning exploration.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">10:30 AM</span>Japali Hanuman + Deer Park</div><div class="muted">Ancient Hanuman temple. Deer conservation area. Senior-friendly benches.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-coffee" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">12:00 PM</span>TTD Anna Prasadam — free community lunch</div><div class="muted">Eat alongside thousands of devotees. Deeply moving experience.</div></div></div>
+    <div class="stop"><div class="dot dot-r"><i class="ti ti-mountain" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">5:30 PM</span>Tirumala sunset viewpoint</div><div class="muted">Western ghat views. Most pilgrims skip this. Don't.</div></div></div>
+  </div>
+
+  <div id="ov8" class="day-panel card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="bold">13 June — Return to Hyderabad</span><span class="pill pill-saffron">570 km</span>
+    </div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-car" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">5:30 AM</span>Descend Tirumala</div><div class="muted">Fill full tank at Tirupati town. Depart for Kanipakam.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">8:30 AM</span>Kanipakam Vinayaka Temple</div><div class="muted">70 km from Tirupati. Self-manifested Ganesha. 45 min darshan. Low crowd weekday.</div></div></div>
+    <div class="stop"><div class="dot dot-t"><i class="ti ti-building-monument" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">11:00 AM</span>Srikalahasti Temple — Rahu-Ketu puja</div><div class="muted">Final temple of pilgrimage. 2 hours. Curd rice prasad. No mobiles inside.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-coffee" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">4:00 PM</span>Nellore coffee break</div><div class="muted">Famous Nellore filter coffee and snacks. Fuel top-up.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-coffee" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">7:00 PM</span>Ongole dinner</div><div class="muted">45 min dinner break. Driver rest essential. Last 260 km to Hyderabad.</div></div></div>
+    <div class="stop"><div class="dot dot-s"><i class="ti ti-home" style="font-size:13px" aria-hidden="true"></i></div><div><div class="bold" style="font-size:13px"><span class="time-chip">10:00 PM</span>Arrive Hyderabad</div><div class="muted">Trip complete. Safe return. Blessed pilgrimage.</div></div></div>
+  </div>
+</div>
+
+<script>
+const CHECKLISTS = {
+  pre:[
+    "Book TTD Tirumala accommodation at tirupati.gov.in (2 rooms, nights of 11 and 12 June)",
+    "Book TTD VIP Break Darshan slot for 12 June at tirupati.gov.in (5 tickets at Rs 300 each)",
+    "Book Pondicherry hotel (Night of 7 June) — minimum 3 weeks advance",
+    "Book Tirupati town hotel (Night of 10 June)",
+    "Book remaining hotels: Kadapa, Arunachalam, Kanchipuram",
+    "Recharge FASTag with minimum Rs 2,500 balance",
+    "Service the Baleno — oil change, tyre check, spare tyre pressure, AC service",
+    "Collect Aadhaar cards of all 5 family members",
+    "Get 2 passport-size photos per member (10 photos total for TTD forms)",
+    "Download Google Maps offline for: Tiruvannamalai, Kanchipuram, Tirupati, Srikalahasti",
+    "Pack senior member's 10-day medicine supply (BP, acidity, pain relief)",
+    "Pack first aid kit: Crocin, Digene, ORS, bandage, Volini spray, knee support",
+    "Carry cotton clothes: men kurta/dhoti, women saree/salwar (temple dress code)",
+    "Pack neck pillow and back cushion for senior member",
+    "Carry hand towels or gamcha (temple floors are hot in June)",
+    "Carry 5 personal water bottles",
+    "Print this itinerary for the driver",
+  ],
+  d1:[
+    "Wake up by 4:30 AM. Depart by 5:00 AM sharp",
+    "Fill full fuel tank in Hyderabad before leaving city",
+    "Carry breakfast: dry snacks, fruits, water for first 2 hours",
+    "Reach Alampur by 9 AM for Jogulamba darshan",
+    "Lunch at Yaganti or Banaganapalle (arrive 1 PM)",
+    "Top up fuel at Kurnool",
+    "Reach Mahanandi by 4:30 PM",
+    "Reach Kadapa hotel by 7:30 PM",
+    "Dinner and sleep by 9:30 PM. 5 AM start tomorrow",
+  ],
+  d2:[
+    "Wake up 4:30 AM. Fill tank before leaving Kadapa",
+    "Reach Gandikota by 7:30 AM for sunrise canyon views",
+    "Spend 1.5-2 hours at Gandikota Fort and viewpoint",
+    "Drive to Nellore. Lunch on highway around 1 PM",
+    "Top up fuel near Nellore bypass HP station",
+    "Reach Pondicherry by 4 PM. Check in, rest 1 hour",
+    "Evening: Promenade walk, White Town, Auroville viewpoint",
+    "Dinner in French Quarter restaurants",
+    "Sleep well. Lighter day tomorrow",
+  ],
+  d3:[
+    "Early Auroville morning drive 7 AM (tree tunnel roads)",
+    "Breakfast at French Quarter by 9 AM",
+    "Check out of Pondicherry hotel by 11 AM",
+    "Drive 100 km to Arunachalam. Arrive 1:30 PM",
+    "Check in hotel NEAR the temple (within 500m)",
+    "Lunch and rest",
+    "Ramana Ashram visit 4-6 PM (no mobiles, no noise)",
+    "Arunachaleswarar evening darshan 6:30 PM",
+    "Set alarm for 12:30 AM. Dinner and sleep by 9:30 PM",
+  ],
+  d4:[
+    "1:00 AM: Younger members begin Giri Pradakshina (14 km)",
+    "Senior member stays in hotel — wake up only at 7:30 AM",
+    "Carry water bottle and torch for 1 AM walk",
+    "Return from Pradakshina by 5:30 AM. Short rest",
+    "8:00 AM: Full group — Arunachaleswarar main darshan (Rs 50 ticket)",
+    "Check out hotel by 11 AM. Fill tank at Tiruvannamalai",
+    "Arrive Vellore Golden Temple by 2 PM (no mobiles allowed)",
+    "Drive to Kanchipuram. Arrive by 8 PM",
+    "Light dinner and sleep early — 6 AM temple start tomorrow",
+  ],
+  d5:[
+    "6:00 AM: Kamakshi Amman Temple (Shakti Peetha)",
+    "8:00 AM: Ekambareswarar Temple (Rs 100 quick ticket)",
+    "10:00 AM: Kailasanathar Temple (do not skip)",
+    "11:30 AM: Varadaraja Perumal (touch gold/silver lizard)",
+    "1:00 PM: Lunch in Kanchipuram",
+    "Fill tank at Kanchipuram before NH16",
+    "2:30 PM: Depart for Tirupati (170 km, 3.5 hrs)",
+    "6:30 PM: Check in Tirupati town hotel",
+    "Evening: Govindaraja Swamy Temple + Tirupati local food",
+    "Confirm VIP darshan slot and Tirumala accommodation printout ready",
+  ],
+  d6:[
+    "7:00 AM: 2 members to TTD office, MG Road (carry Aadhaar + photos)",
+    "Submit VIP Break Darshan forms for all 5 members",
+    "Confirm Tirumala room allocation from TTD office",
+    "9:00 AM: Group visits ISKCON + local Tirupati morning",
+    "Afternoon: Light relaxing day. No major driving",
+    "Check vehicle fuel and tyre before ghat road",
+    "4:00 PM: 3 members start Alipiri Trek (carry water, wear shoes)",
+    "4:30 PM: Senior + 1 member drive ghat road to Tirumala",
+    "Check into Tirumala TTD room",
+    "Collect darshan tokens from TTD counter at Tirumala",
+    "8:30 PM: All 5 members together. Dinner and rest",
+  ],
+  d7:[
+    "3:00 AM: Report to VIP Darshan counter at Tirumala (carry tickets + Aadhaar)",
+    "Main darshan complete. Swami Pushkarini sacred bath after darshan",
+    "7:00 AM: Akasaganga waterfall (2 km walk, flat path)",
+    "9:00 AM: Silathoranam natural rock arch (15-min walk)",
+    "10:30 AM: Japali Hanuman Temple + Deer Park",
+    "12:00 PM: TTD Anna Prasadam free lunch",
+    "2:00 PM: Papavinasam and Chakra Teertham",
+    "5:30 PM: Tirumala sunset viewpoint (western side)",
+    "Dinner and rest. Pack luggage for early departure tomorrow",
+  ],
+  d8:[
+    "5:30 AM: Check out Tirumala. Descend ghat road",
+    "Fill FULL tank at Tirupati town — no fuel at Kanipakam or Srikalahasti",
+    "8:30 AM: Kanipakam Vinayaka darshan (45 min, low crowd weekday)",
+    "11:00 AM: Srikalahasti — Rahu-Ketu puja (book at counter inside, Rs 300-500)",
+    "No mobiles inside Srikalahasti temple",
+    "Curd rice prasad at Srikalahasti exit — do not miss",
+    "Lunch at Srikalahasti town before departing",
+    "2:00 PM: Begin return drive on NH16",
+    "4:00 PM: Nellore — coffee and stretch break. Top up fuel",
+    "7:00 PM: Ongole — dinner. Driver must rest minimum 30 min",
+    "10:00 PM: Arrive Hyderabad safely",
+  ]
+};
+
+function buildChecklist(key) {
+  const el = document.getElementById('cl-' + key);
+  if (!el || el.children.length > 0) return;
+  const items = CHECKLISTS[key] || [];
+  items.forEach((txt, i) => {
+    const id = key + '_' + i;
+    const storageKey = 'tripinfo-check:' + id;
+    const saved = (() => {
+      try { return window.localStorage.getItem(storageKey) === '1'; }
+      catch { return false; }
+    })();
+    const div = document.createElement('div');
+    div.className = 'chk-row';
+    div.innerHTML = `<div class="chk-box" id="box_${id}"></div><div class="chk-text" id="txt_${id}">${txt}</div>`;
+    if (saved) {
+      requestAnimationFrame(() => {
+        const box = document.getElementById('box_' + id);
+        const label = document.getElementById('txt_' + id);
+        if (box && label) {
+          box.classList.add('checked');
+          label.classList.add('done');
+        }
+      });
+    }
+    div.onclick = function() {
+      const box = document.getElementById('box_'+id);
+      const label = document.getElementById('txt_'+id);
+      const on = box.classList.toggle('checked');
+      label.classList.toggle('done', on);
+      try { window.localStorage.setItem(storageKey, on ? '1' : '0'); } catch {}
+    };
+    el.appendChild(div);
+  });
+}
+
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('#nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('#nav button');
+  const order = ['routes','hotels','senior','emergency','fuel','temples','checklist','overview'];
+  btns[order.indexOf(id)].classList.add('active');
+  if (id === 'checklist') buildChecklist('pre');
+}
+
+function switchDay(key) {
+  document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#dayStrip .day-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('chk-' + key).classList.add('active');
+  const strip = document.getElementById('dayStrip');
+  const btns = strip.querySelectorAll('.day-btn');
+  const order = ['pre','d1','d2','d3','d4','d5','d6','d7','d8'];
+  btns[order.indexOf(key)].classList.add('active');
+  buildChecklist(key);
+}
+
+function switchOv(key) {
+  document.querySelectorAll('#ov1,#ov2,#ov3,#ov4,#ov5,#ov6,#ov7,#ov8').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#dayStripOv .day-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(key).classList.add('active');
+  const strip = document.getElementById('dayStripOv');
+  const btns = strip.querySelectorAll('.day-btn');
+  const order = ['ov1','ov2','ov3','ov4','ov5','ov6','ov7','ov8'];
+  btns[order.indexOf(key)].classList.add('active');
+}
+
+buildChecklist('pre');
+</script>
+</body>
+</html>
